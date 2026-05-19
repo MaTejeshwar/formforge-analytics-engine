@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FormForge Analytics Engine
 
-## Getting Started
+FormForge Analytics Engine is a modern, high-performance web application designed for creating, sharing, and analyzing forms and surveys. Built with the latest Next.js 15 App Router, it provides a seamless and visually stunning experience for both form creators and respondents.
 
-First, run the development server:
+## 🚀 Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+*   **Interactive Form Builder**: Create complex forms with multiple field types (multiple choice, text, rating, slider, dropdown, etc.).
+*   **Dynamic Logic**: Built-in field visibility logic based on previous answers.
+*   **Beautiful Aesthetics**: Choose from multiple premium themes (`light`, `dark`, `glassmorphism`, `midnight_neon`) with fluid animations powered by Framer Motion.
+*   **Real-time Analytics**: Visualize form responses with interactive charts and graphs using Recharts.
+*   **Public Sharing**: Easily share forms via unique URLs for respondents to fill out.
+*   **Authentication & Role Management**: Secure JWT-based authentication distinguishing between 'instructors' (form creators) and 'students' (respondents).
+*   **Responsive Design**: A fully responsive, mobile-friendly interface built with Tailwind CSS.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*   **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+*   **Database**: [MongoDB](https://www.mongodb.com/) via [Mongoose](https://mongoosejs.com/)
+*   **Animations**: [Framer Motion](https://www.framer.com/motion/)
+*   **Charts**: [Recharts](https://recharts.org/)
+*   **Icons**: [Lucide React](https://lucide.dev/)
+*   **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ⚙️ Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+*   Node.js (v18 or higher)
+*   MongoDB instance (local or Atlas)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Setup Instructions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository-url>
+    cd formforge-analytics-engine
+    ```
 
-## Deploy on Vercel
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.  **Environment Variables:**
+    Ensure you have a `.env` file in the root directory with the following variables:
+    ```env
+    # MongoDB Connection URI
+    MONGODB_URI=mongodb://127.0.0.1:27017/formforge
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    # JWT Secret Key for Session Authentication
+    JWT_SECRET=your_super_secret_jwt_key
+
+    # App URL for public form sharing links
+    NEXT_PUBLIC_APP_URL=http://localhost:3000
+    ```
+
+4.  **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+
+5.  **Open the Application:**
+    Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+
+## 📁 Project Structure
+
+*   `src/app`: Next.js App Router pages (Dashboard, Analytics, Builder, Login, etc.) and API routes.
+*   `src/components`: Reusable UI components.
+*   `src/lib`: Core libraries including database connection (`db.ts`), models (`models/`), and authentication logic (`auth.ts`).
+
+## 🛡️ License
+
+This project is licensed under the MIT License.
